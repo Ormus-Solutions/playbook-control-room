@@ -1,0 +1,376 @@
+{
+  "format": 1,
+  "plugin": "project-sentinel",
+  "tested": "1.8.2",
+  "profiles": [
+    {
+      "id": "ormus",
+      "name": "Ormus",
+      "createdAt": 1764806400000,
+      "systems": {
+        "autopilot": {
+          "enabled": true,
+          "thresholdMode": "percent",
+          "thresholdTokens": 700000,
+          "thresholdPercent": 80,
+          "continuation": "clear",
+          "fallbackToCompact": true,
+          "handoffFile": ".control-room/run-{run}.md",
+          "autoContinue": true,
+          "waitMinutes": 20
+        },
+        "frontier": {
+          "enabled": true,
+          "effort": "high",
+          "subagentEffort": false,
+          "autoEscalate": true
+        },
+        "qa": {
+          "enabled": true
+        },
+        "guard": {
+          "enabled": true,
+          "strictness": "standard",
+          "maxPerTurn": 2,
+          "maxPerSession": 12,
+          "modelCheck": true
+        },
+        "router": {
+          "strategy": "custom",
+          "mainLoop": false,
+          "subagents": true,
+          "custom": {
+            "trivial": "haiku",
+            "simple": "sonnet",
+            "standard": "session",
+            "hard": "session",
+            "explore": "sonnet",
+            "plan": "session",
+            "general": "sonnet"
+          }
+        },
+        "subagents": {
+          "mode": "unrestricted",
+          "limit": 3,
+          "countTeammates": true
+        },
+        "focus": {
+          "enabled": true,
+          "tools": "compact",
+          "results": false,
+          "diffs": false,
+          "spinner": true
+        },
+        "resources": {
+          "level": "off",
+          "cpu": 70,
+          "ram": 85,
+          "intervalSec": 3,
+          "enforcement": "limit"
+        },
+        "permissions": {
+          "install": "ask",
+          "network": "default",
+          "download": "ask",
+          "edit": "default",
+          "editOutside": "ask",
+          "delete": "ask",
+          "commit": "default",
+          "push": "ask",
+          "gitDestructive": "deny",
+          "deploy": "ask",
+          "dangerous": "deny"
+        },
+        "progress": {
+          "milestones": true
+        },
+        "answers": {
+          "style": "ste"
+        },
+        "cache": {
+          "keepWarm": false,
+          "maxIdleMinutes": 120,
+          "minTokens": 20000,
+          "guardModelSwitch": false,
+          "stablePolicies": true,
+          "coldResume": false,
+          "coldResumeTokens": 100000
+        },
+        "ops": {
+          "decisions": false,
+          "watchers": true,
+          "scout": "off",
+          "budget": {
+            "costUsd": null,
+            "durationMs": null,
+            "handoffs": 4,
+            "atLimit": "notify"
+          }
+        },
+        "plan": {
+          "rate": true,
+          "gates": true,
+          "economyAt": 60,
+          "parkAt": 99,
+          "holdAt": 99,
+          "economy": {
+            "thresholdTokens": 10000000,
+            "explore": "haiku",
+            "forks": "deny"
+          },
+          "alerts": [
+            50,
+            75,
+            90
+          ]
+        }
+      }
+    },
+    {
+      "id": "ormus-open",
+      "name": "Ormus open",
+      "createdAt": 1764806400000,
+      "systems": {
+        "autopilot": {
+          "enabled": true,
+          "thresholdMode": "percent",
+          "thresholdTokens": 700000,
+          "thresholdPercent": 80,
+          "continuation": "clear",
+          "fallbackToCompact": true,
+          "handoffFile": ".control-room/run-{run}.md",
+          "autoContinue": true,
+          "waitMinutes": 20
+        },
+        "frontier": {
+          "enabled": true,
+          "effort": "high",
+          "subagentEffort": false,
+          "autoEscalate": true
+        },
+        "qa": {
+          "enabled": true
+        },
+        "guard": {
+          "enabled": true,
+          "strictness": "standard",
+          "maxPerTurn": 2,
+          "maxPerSession": 12,
+          "modelCheck": true
+        },
+        "router": {
+          "strategy": "custom",
+          "mainLoop": false,
+          "subagents": true,
+          "custom": {
+            "trivial": "haiku",
+            "simple": "sonnet",
+            "standard": "session",
+            "hard": "session",
+            "explore": "sonnet",
+            "plan": "session",
+            "general": "sonnet"
+          }
+        },
+        "subagents": {
+          "mode": "unrestricted",
+          "limit": 3,
+          "countTeammates": true
+        },
+        "focus": {
+          "enabled": true,
+          "tools": "compact",
+          "results": false,
+          "diffs": false,
+          "spinner": true
+        },
+        "resources": {
+          "level": "off",
+          "cpu": 70,
+          "ram": 85,
+          "intervalSec": 3,
+          "enforcement": "limit"
+        },
+        "permissions": {
+          "install": "default",
+          "network": "default",
+          "download": "default",
+          "edit": "default",
+          "editOutside": "default",
+          "delete": "default",
+          "commit": "default",
+          "push": "default",
+          "gitDestructive": "default",
+          "deploy": "default",
+          "dangerous": "default"
+        },
+        "progress": {
+          "milestones": true
+        },
+        "answers": {
+          "style": "ste"
+        },
+        "cache": {
+          "keepWarm": false,
+          "maxIdleMinutes": 120,
+          "minTokens": 20000,
+          "guardModelSwitch": false,
+          "stablePolicies": true,
+          "coldResume": false,
+          "coldResumeTokens": 100000
+        },
+        "ops": {
+          "decisions": false,
+          "watchers": true,
+          "scout": "off",
+          "budget": {
+            "costUsd": null,
+            "durationMs": null,
+            "handoffs": 4,
+            "atLimit": "notify"
+          }
+        },
+        "plan": {
+          "rate": true,
+          "gates": true,
+          "economyAt": 60,
+          "parkAt": 99,
+          "holdAt": 99,
+          "economy": {
+            "thresholdTokens": 10000000,
+            "explore": "haiku",
+            "forks": "deny"
+          },
+          "alerts": [
+            50,
+            75,
+            90
+          ]
+        }
+      }
+    },
+    {
+      "id": "ormus-economy",
+      "name": "Ormus economy",
+      "createdAt": 1764806400000,
+      "systems": {
+        "autopilot": {
+          "enabled": true,
+          "thresholdMode": "percent",
+          "thresholdTokens": 700000,
+          "thresholdPercent": 30,
+          "continuation": "clear",
+          "fallbackToCompact": true,
+          "handoffFile": ".control-room/run-{run}.md",
+          "autoContinue": true,
+          "waitMinutes": 20
+        },
+        "frontier": {
+          "enabled": true,
+          "effort": "high",
+          "subagentEffort": false,
+          "autoEscalate": true
+        },
+        "qa": {
+          "enabled": true
+        },
+        "guard": {
+          "enabled": true,
+          "strictness": "standard",
+          "maxPerTurn": 2,
+          "maxPerSession": 12,
+          "modelCheck": true
+        },
+        "router": {
+          "strategy": "custom",
+          "mainLoop": false,
+          "subagents": true,
+          "custom": {
+            "trivial": "haiku",
+            "simple": "sonnet",
+            "standard": "session",
+            "hard": "session",
+            "explore": "sonnet",
+            "plan": "session",
+            "general": "sonnet"
+          }
+        },
+        "subagents": {
+          "mode": "unrestricted",
+          "limit": 3,
+          "countTeammates": true
+        },
+        "focus": {
+          "enabled": true,
+          "tools": "compact",
+          "results": false,
+          "diffs": false,
+          "spinner": true
+        },
+        "resources": {
+          "level": "off",
+          "cpu": 70,
+          "ram": 85,
+          "intervalSec": 3,
+          "enforcement": "limit"
+        },
+        "permissions": {
+          "install": "ask",
+          "network": "default",
+          "download": "ask",
+          "edit": "default",
+          "editOutside": "ask",
+          "delete": "ask",
+          "commit": "default",
+          "push": "ask",
+          "gitDestructive": "deny",
+          "deploy": "ask",
+          "dangerous": "deny"
+        },
+        "progress": {
+          "milestones": true
+        },
+        "answers": {
+          "style": "ste"
+        },
+        "cache": {
+          "keepWarm": false,
+          "maxIdleMinutes": 120,
+          "minTokens": 20000,
+          "guardModelSwitch": false,
+          "stablePolicies": true,
+          "coldResume": false,
+          "coldResumeTokens": 100000
+        },
+        "ops": {
+          "decisions": false,
+          "watchers": true,
+          "scout": "off",
+          "budget": {
+            "costUsd": null,
+            "durationMs": null,
+            "handoffs": 4,
+            "atLimit": "notify"
+          }
+        },
+        "plan": {
+          "rate": true,
+          "gates": true,
+          "economyAt": 60,
+          "parkAt": 99,
+          "holdAt": 99,
+          "economy": {
+            "thresholdTokens": 10000000,
+            "explore": "haiku",
+            "forks": "deny"
+          },
+          "alerts": [
+            50,
+            75,
+            90
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+== add --dry-run
+save   "Before Ormus" (your settings as they are now)
+add    "Ormus"
+add    "Ormus open"
+add    "Ormus economy"
+dry run: nothing was written
+exit 0
+== add
+save   "Before Ormus" (your settings as they are now)
+add    "Ormus"
+add    "Ormus open"
+add    "Ormus economy"
+written. Backup: (a copy of the store)
+Next: cr_profiles.py diff Ormus, to see what applying it changes.
+Restart every Claude Code session that was open before this step.
+exit 0
+== diff Ormus
+applying "Ormus" replaces your Control Room settings:
+  autopilot.thresholdPercent: 70 -> 80
+  autopilot.handoffFile: "NEXT_SESSION_PROMPT.md" -> ".control-room/run-{run}.md"
+  frontier.effort: "xhigh" -> "high"
+  frontier.autoEscalate: false -> true
+  qa.enabled: false -> true
+  guard.enabled: false -> true   <-- protects less or acts more
+  router.strategy: "off" -> "custom"
+  router.mainLoop: true -> false
+  router.custom.explore: "haiku" -> "sonnet"
+  subagents.limit: 2 -> 3
+  answers.style: "standard" -> "ste"
+  cache.guardModelSwitch: true -> false   <-- protects less or acts more
+  cache.coldResume: true -> false   <-- protects less or acts more
+  ops.decisions: true -> false   <-- protects less or acts more
+  ops.scout: "suggest" -> "off"
+  plan.rate: false -> true
+  plan.gates: false -> true
+  plan.parkAt: 85 -> 99
+  plan.holdAt: 95 -> 99
+  plan.economy.thresholdTokens: 150000 -> 10000000
+  plan.alerts: [] -> [50, 75, 90]
+  ops.budget: null -> {"costUsd": null, "durationMs": null, "handoffs": 4, "atLimit": "notify"}
+22 values change; 4 protect less or let the plugin do more
+exit 0
+== add again
+keep   "Before Ormus" (it holds your settings as they are now)
+same   "Ormus" (already there)
+same   "Ormus open" (already there)
+same   "Ormus economy" (already there)
+nothing to write
+exit 0
+== check
+Ormus: there
+Ormus open: there
+Ormus economy: there
+your saved settings: Before Ormus
+in use: normal
+status bar: band
+exit 0
+== remove
+remove "Ormus"
+remove "Ormus open"
+remove "Ormus economy"
+written. Backup: (a copy of the store)
+The copies of your own settings stay; delete them in Control Room if you like.
+exit 0
+== check after remove
+Ormus: missing
+Ormus open: missing
+Ormus economy: missing
+your saved settings: Before Ormus
+in use: normal
+status bar: band
+exit 1

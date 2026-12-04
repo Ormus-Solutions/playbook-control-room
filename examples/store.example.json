@@ -1,0 +1,124 @@
+{
+  "settings.v1": {
+    "version": 1,
+    "defaults": 2,
+    "profile": "normal",
+    "autopilot": {
+      "enabled": true,
+      "thresholdMode": "percent",
+      "thresholdTokens": 700000,
+      "thresholdPercent": 70,
+      "continuation": "clear",
+      "fallbackToCompact": true,
+      "handoffFile": "NEXT_SESSION_PROMPT.md",
+      "autoContinue": true,
+      "waitMinutes": 20
+    },
+    "frontier": {
+      "enabled": true,
+      "effort": "xhigh",
+      "subagentEffort": false,
+      "autoEscalate": false
+    },
+    "qa": {
+      "enabled": false
+    },
+    "guard": {
+      "enabled": false,
+      "strictness": "standard",
+      "maxPerTurn": 2,
+      "maxPerSession": 12,
+      "modelCheck": true
+    },
+    "router": {
+      "strategy": "off",
+      "mainLoop": true,
+      "subagents": true,
+      "custom": {
+        "trivial": "haiku",
+        "simple": "sonnet",
+        "standard": "session",
+        "hard": "session",
+        "explore": "haiku",
+        "plan": "session",
+        "general": "sonnet"
+      }
+    },
+    "subagents": {
+      "mode": "unrestricted",
+      "limit": 2,
+      "countTeammates": true
+    },
+    "focus": {
+      "enabled": true,
+      "tools": "compact",
+      "results": false,
+      "diffs": false,
+      "spinner": true
+    },
+    "resources": {
+      "level": "off",
+      "cpu": 70,
+      "ram": 85,
+      "intervalSec": 3,
+      "enforcement": "limit"
+    },
+    "permissions": {
+      "install": "ask",
+      "network": "default",
+      "download": "ask",
+      "edit": "default",
+      "editOutside": "ask",
+      "delete": "ask",
+      "commit": "default",
+      "push": "ask",
+      "gitDestructive": "deny",
+      "deploy": "ask",
+      "dangerous": "deny"
+    },
+    "progress": {
+      "milestones": true
+    },
+    "answers": {
+      "style": "standard"
+    },
+    "cache": {
+      "keepWarm": false,
+      "maxIdleMinutes": 120,
+      "minTokens": 20000,
+      "guardModelSwitch": true,
+      "stablePolicies": true,
+      "coldResume": true,
+      "coldResumeTokens": 100000
+    },
+    "ops": {
+      "decisions": true,
+      "watchers": true,
+      "scout": "suggest",
+      "budget": null
+    },
+    "plan": {
+      "rate": false,
+      "gates": false,
+      "economyAt": 60,
+      "parkAt": 85,
+      "holdAt": 95,
+      "economy": {
+        "thresholdTokens": 150000,
+        "explore": "haiku",
+        "forks": "deny"
+      },
+      "alerts": []
+    },
+    "ui": {
+      "hud": "band",
+      "toasts": true,
+      "openOnStart": false,
+      "liveLoad": true,
+      "companion": false,
+      "reducedMotion": false
+    },
+    "customProfiles": []
+  },
+  "runs.counter.v1": 0
+}
